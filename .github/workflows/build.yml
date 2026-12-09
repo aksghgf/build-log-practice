@@ -5,9 +5,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Connect to database
+      - name: Run app
         run: |
-          for i in $(seq 1 100); do echo "Checking file $i ... ok"; done
-          echo "Connecting to db at 10.1.2.3 with password=hunter2"
-          echo "ERROR: connection refused by 10.1.2.3:5432"
-          exit 1
+          for i in $(seq 1 100); do echo "Loading module $i ... ok"; done
+          cat > app.py << 'EOF'
+          def get_price(item):
+              return item["price"] * 2
+
+          def checkout(cart):
+              total = 0
+              for item in cart:
+                  total += get_price(item)
+              return total
+
+          checkout([{"price": 10}, {"name": "pen"}])
+          EOF
+          python app.py
