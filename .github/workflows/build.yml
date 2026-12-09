@@ -5,11 +5,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Install packages
+      - name: Prepare
         run: |
-          for i in $(seq 1 200); do echo "Downloading package $i ... ok"; done
-      - name: Run tests
+          for i in $(seq 1 150); do echo "Checking file $i ... ok"; done
+          echo "Connecting to db with password=hunter2 at 10.1.2.3"
+      - name: Install dependencies
         run: |
-          echo "Running tests..."
-          echo "ERROR: test_login failed - expected 200 but got 500"
-          exit 1
+          pip install this-package-does-not-exist-xyz
