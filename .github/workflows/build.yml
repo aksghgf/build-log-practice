@@ -5,10 +5,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Prepare
+      - name: Connect to database
         run: |
-          for i in $(seq 1 150); do echo "Checking file $i ... ok"; done
-          echo "Connecting to db with password=hunter2 at 10.1.2.3"
-      - name: Install dependencies
-        run: |
-          pip install this-package-does-not-exist-xyz
+          for i in $(seq 1 100); do echo "Checking file $i ... ok"; done
+          echo "Connecting to db at 10.1.2.3 with password=hunter2"
+          echo "ERROR: connection refused by 10.1.2.3:5432"
+          exit 1
